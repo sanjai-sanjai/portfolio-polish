@@ -1,39 +1,21 @@
-# Sanjai Ragunath — Portfolio
+# Sanjai Ragunath: portfolio
 
-A responsive, interactive UI/UX portfolio with a 3D hero visual and live, embedded previews of real deployed projects.
+A scroll-driven film portfolio. Six short video clips are joined into one film, and scrolling plays it while each section appears alongside. Plain HTML, CSS and JavaScript, no build step.
 
-## Structure
+## Files
 
-```
-sanjai-portfolio/
-├── index.html        All page content and section markup
-├── css/
-│   └── styles.css    Design tokens, layout, responsive rules
-├── js/
-│   └── script.js     Nav toggle + the 3D hero (Three.js)
-└── README.md
-```
+- `config.js`: all the words, stats, projects, skills and links. Edit this to change content.
+- `film.js`: how scrolling drives the film and when each section appears.
+- `app.js`: the code that runs the page.
+- `style.css`: layout and colours. All text scales from the `--u` value near the top.
+- `media/`: the desktop and phone films, a still image and the resume PDF.
 
-## Running it locally
-
-No build step. Open `index.html` directly in a browser, or serve the folder:
+## Run it locally
 
 ```
 npx serve .
 ```
 
-## Deploying
+## Previous version
 
-Drag the folder into Netlify/Vercel, or push it to a static host (GitHub Pages, Cloudflare Pages, etc.) — it's plain HTML/CSS/JS.
-
-## Live project embeds
-
-Five projects are embedded as scaled, live iframes of the real deployed sites (Sana AI, INAI Connect, PlayNlearn, Vibe Editors) plus a live Figma canvas embed (TGP Compliance Hub). Each has an "Open" link as a fallback in case a site blocks iframe embedding in the future.
-
-To swap a project link, edit the matching `<article class="project">` block in `index.html` — update the `embed-url` text and both the `href` and `iframe src`.
-
-## Design notes
-
-- Palette: paper `#EEF0EA`, ink `#16181B`, violet accent `#4B3E86`, rust accent `#B8452B`.
-- Type: Fraunces (display) + Inter (body), loaded from Google Fonts.
-- The 3D wireframe in the hero (Three.js) is the one bold interactive moment; the rest of the page stays quiet and editorial on purpose.
+The earlier UI/UX portfolio is on the `UI/UX-portfolio` branch.
