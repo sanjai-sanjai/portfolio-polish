@@ -86,7 +86,25 @@ html:not(.film) #photo{display:block;width:min(420px,80vw);margin:90px auto -90p
 #frame rect{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
 .film #photo{display:none}
 .film #bar{display:block}
-.film #hint{display:block;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);color:var(--mute);font-size:calc(var(--u)*0.95);pointer-events:none}
+/* Scroll cue: a mouse on computers, a phone being swiped on phones */
+.film #hint{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.35);position:fixed;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);color:var(--ink);font-size:calc(var(--u)*.9);line-height:1.2;font-weight:500;text-decoration:none;white-space:nowrap}
+#hint .pad{position:relative;width:calc(var(--u)*1.35);height:calc(var(--u)*2.15);border:2px solid var(--ink);border-radius:99px}
+#hint .pad::before{content:"";position:absolute;left:50%;top:18%;width:4px;height:26%;margin-left:-2px;border-radius:4px;background:var(--amber);animation:wheel 1.7s cubic-bezier(.4,0,.3,1) infinite}
+#hint svg{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);fill:none;stroke:var(--amber);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#hint path{animation:flow 1.7s ease-in-out infinite}
+#hint path+path{animation-delay:.2s}
+@keyframes wheel{0%{transform:translateY(-20%);opacity:0}25%{opacity:1}75%,100%{transform:translateY(150%);opacity:0}}
+@keyframes flow{0%,100%{opacity:.2;transform:translateY(-1.5px)}45%{opacity:1;transform:translateY(1.5px)}}
+@keyframes swipe{0%{transform:translateY(60%);opacity:0}25%{opacity:1}75%,100%{transform:translateY(-190%);opacity:0}}
+/* Arrow that draws itself towards the resume button, then nudges */
+.sheet .get{display:flex;align-items:center;gap:calc(var(--u)*.6)}
+#point{flex:0 1 auto;width:calc(var(--u)*5);margin-top:8px;overflow:visible;fill:none;stroke:#c25a0e;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+#point path{stroke-dasharray:1 1.1;stroke-dashoffset:1.05}
+.landed #point{animation:nudge 1.3s ease-in-out 1s infinite}
+.landed #point path{stroke-dashoffset:0;transition:stroke-dashoffset .6s ease-out .1s}
+.landed #point path+path{transition:stroke-dashoffset .25s ease-out .65s}
+#pdf[hidden]+#point{display:none}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(-7px)}}
 .film main section{position:fixed;z-index:2;top:50%;transform:translateY(-50%);opacity:0;visibility:hidden;pointer-events:none}
 .film main section.on{pointer-events:auto}
 .film:not(.small) main section{top:calc(50% + 20px)}
@@ -111,7 +129,10 @@ html:not(.film) #photo{display:block;width:min(420px,80vw);margin:90px auto -90p
 .small .more{margin-top:6px;font-size:calc(var(--u)*.94);line-height:1.38}
 .small #stats{margin-top:14px;padding-top:14px}
 .small #stats div+div{padding-left:calc(var(--u)*.9)}
-.film.small main #home{padding-bottom:60px}
+.film.small main #home{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.film.small #hint{flex-direction:row;gap:10px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:var(--u)}
+.small #hint .pad{width:24px;height:42px;border-radius:7px}
+.small #hint .pad::before{top:58%;width:8px;height:8px;margin-left:-4px;border-radius:50%;animation-name:swipe}
 .small #cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -20px 0;padding:0 20px 4px;scroll-padding:20px;scrollbar-width:none}
 .small .card{flex:0 0 82%;scroll-snap-align:start;padding:16px 18px}
 .small #groups{margin-top:12px}
@@ -136,7 +157,7 @@ header{padding:6px 8px}
 nav{width:100%;justify-content:space-between;gap:0}
 nav a{padding:13px 4px;font-size:clamp(14px,4vw,17px);font-stretch:88%}
 }
-@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.btn,#point path{transition:none!important}#hint *,#hint .pad::before,#point{animation:none!important}}
 .film:not(.small) #work h2{font-size:calc(var(--u)*2.65)}
 .film:not(.small) #cards{gap:calc(var(--u)*.5);margin-top:calc(var(--u)*.6)}
 .film.small main #skills{padding-top:48px}

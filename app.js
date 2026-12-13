@@ -123,7 +123,8 @@ function start() {
       const b = small ? f.phone : f.desktop;
       rect.setAttribute('x', px(b[0])); rect.setAttribute('y', py(b[1])); rect.setAttribute('width', (b[2] - b[0]) * FW); rect.setAttribute('height', (b[3] - b[1]) * H); rect.style.strokeDashoffset = 1 - k;
     }
-    bar.style.transform = `scaleX(${clamp(scrollY / reach)})`; hint.style.opacity = 1 - clamp(scrollY / (innerHeight * .3));
+    bar.style.transform = `scaleX(${clamp(scrollY / reach)})`; const h = 1 - clamp(scrollY / (innerHeight * .3)); hint.style.opacity = h; hint.style.visibility = h > .01 ? 'visible' : 'hidden';
+    sheet.classList.toggle('landed', t > FILM.sheet[1] - .1);
     let on = 'home'; for (const id in WIN) if (t >= WIN[id][0]) on = id;
     navs.forEach(a => { if (a.hash === '#' + on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     requestAnimationFrame(draw);
